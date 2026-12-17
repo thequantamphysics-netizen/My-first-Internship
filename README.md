@@ -10,3 +10,8 @@ Contact form (HTML/CSS), JavaScript form validation, responsive Flexbox + CSS Gr
 
 - [Open project](./mere-codes)
 - Files: [index.html](./mere-codes/index.html) | [style.css](./mere-codes/style.css) | [script.js](./mere-codes/script.js)
+
+https://www.linkedin.com/feed/update/urn:li:ugcPost:7539408373616762880/
+
+
+
