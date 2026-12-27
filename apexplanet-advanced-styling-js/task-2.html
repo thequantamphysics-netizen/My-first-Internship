@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task 2 — Interactive Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="index.html"><span class="brand-mark"></span> ApexPlanet</a>
+      <nav aria-label="Tasks">
+        <a href="task-1.html">Responsive</a>
+        <a href="task-2.html" aria-current="page">Quiz</a>
+        <a href="task-3.html">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Task 2</span>
+      <h1>Web Development Quiz</h1>
+      <p class="lead">Answer 5 questions. You get feedback right away and a score at the end.</p>
+    </section>
+
+    <section class="panel" style="margin: 24px 0 48px;">
+      <div class="quiz-head">
+        <span id="counter"></span>
+        <span id="score"></span>
+      </div>
+      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+      <p id="question"></p>
+      <div id="options" class="options"></div>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <div class="actions">
+        <button id="next" class="btn" hidden>Next</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap">ApexPlanet · Advanced Styling and JavaScript</div></footer>
+
+  <script>
+    const quiz = [
+      { q: "What does HTML stand for?", a: ["Hyper Text Markup Language", "Home Tool Markup Language", "High Text Machine Language"], correct: 0 },
+      { q: "Which CSS property changes the text color?", a: ["font-color", "color", "text-style"], correct: 1 },
+      { q: "Which CSS rule applies styles for different screen sizes?", a: ["@keyframes", "@media", "@import"], correct: 1 },
+      { q: "Which method fetches data from an API in JavaScript?", a: ["fetch()", "getData()", "load()"], correct: 0 },
+      { q: "Which keyword waits for a Promise inside an async function?", a: ["wait", "await", "pause"], correct: 1 }
+    ];
+
+    const counter = document.getElementById("counter");
+    const scoreEl = document.getElementById("score");
+    const bar = document.getElementById("bar");
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const feedback = document.getElementById("feedback");
+    const next = document.getElementById("next");
+
+    let i = 0;
+    let score = 0;
+
+    function showQuestion() {
+      const item = quiz[i];
+      counter.textContent = `Question ${i + 1} of ${quiz.length}`;
+      scoreEl.textContent = `Score: ${score}`;
+      bar.style.width = `${(i / quiz.length) * 100}%`;
+      questionEl.textContent = item.q;
+      feedback.textContent = "";
+      feedback.className = "feedback";
+      optionsEl.hidden = false;
+      optionsEl.innerHTML = "";
+      next.hidden = true;
+
+      item.a.forEach((text, n) => {
+        const btn = document.createElement("button");
+        btn.className = "option";
+        btn.type = "button";
+        btn.textContent = text;
+        btn.addEventListener("click", () => {
+          optionsEl.querySelectorAll(".option").forEach(b => (b.disabled = true));
+          const right = n === item.correct;
+          if (right) {
+            score++;
+            btn.classList.add("correct");
+            feedback.textContent = "Correct!";
+            feedback.className = "feedback ok";
+          } else {
+            btn.classList.add("wrong");
+            optionsEl.children[item.correct].classList.add("correct");
+            feedback.textContent = "Wrong answer. The correct answer is highlighted.";
+            feedback.className = "feedback bad";
+          }
+          scoreEl.textContent = `Score: ${score}`;
+          bar.style.width = `${((i + 1) / quiz.length) * 100}%`;
+          next.hidden = false;
+          next.textContent = i === quiz.length - 1 ? "See result" : "Next";
+        });
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    function showResult() {
+      const percent = Math.round((score / quiz.length) * 100);
+      counter.textContent = "Quiz complete";
+      scoreEl.textContent = `Score: ${score} / ${quiz.length}`;
+      bar.style.width = "100%";
+      optionsEl.hidden = true;
+      questionEl.innerHTML = `<span class="score-big">${score} / ${quiz.length}</span><br>You scored ${percent}%.`;
+      feedback.textContent = score === quiz.length ? "Perfect score!" : percent >= 60 ? "Good job!" : "Keep practicing, then try again.";
+      feedback.className = `feedback ${percent >= 60 ? "ok" : "bad"}`;
+      next.hidden = false;
+      next.textContent = "Try again";
+    }
+
+    next.addEventListener("click", () => {
+      if (i === quiz.length) {
+        i = 0;
+        score = 0;
+        showQuestion();
+        return;
+      }
+      i++;
+      if (i === quiz.length) showResult();
+      else showQuestion();
+    });
+
+    showQuestion();
+  </script>
+</body>
+</html>

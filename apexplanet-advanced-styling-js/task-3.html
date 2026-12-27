@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task 3 — Fetch Data from an API</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="index.html"><span class="brand-mark"></span> ApexPlanet</a>
+      <nav aria-label="Tasks">
+        <a href="task-1.html">Responsive</a>
+        <a href="task-2.html">Quiz</a>
+        <a href="task-3.html" aria-current="page">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Task 3</span>
+      <h1>Random Joke</h1>
+      <p class="lead">A live two-part joke from a public API, loaded with fetch(). Press the button for a new one.</p>
+    </section>
+
+    <section class="panel" style="margin: 24px 0 48px;">
+      <div class="joke-top">
+        <span class="pill">JokeAPI · live data</span>
+        <button id="btn" class="btn" type="button">New joke</button>
+      </div>
+      <p id="setup" class="joke-setup loading" aria-live="polite">Loading a joke…</p>
+      <p id="delivery" class="joke-delivery" hidden></p>
+      <p id="error" class="error" role="alert" hidden></p>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap">ApexPlanet · Advanced Styling and JavaScript</div></footer>
+
+  <script>
+    const btn = document.getElementById("btn");
+    const setup = document.getElementById("setup");
+    const delivery = document.getElementById("delivery");
+    const error = document.getElementById("error");
+
+    async function getJoke() {
+      error.hidden = true;
+      delivery.hidden = true;
+      delivery.textContent = "";
+      setup.textContent = "Loading a joke…";
+      setup.classList.add("loading");
+      btn.disabled = true;
+
+      try {
+        const res = await fetch("https://v2.jokeapi.dev/joke/Any?type=twopart&safe-mode");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (data.error) throw new Error("API error");
+
+        setup.textContent = data.setup;
+        setup.classList.remove("loading");
+        delivery.textContent = data.delivery;
+        delivery.hidden = false;
+      } catch (err) {
+        setup.textContent = "";
+        setup.classList.remove("loading");
+        error.textContent = "Could not load a joke. Check your internet connection and try again.";
+        error.hidden = false;
+      }
+
+      btn.disabled = false;
+    }
+
+    btn.addEventListener("click", getJoke);
+    getJoke();
+  </script>
+</body>
+</html>

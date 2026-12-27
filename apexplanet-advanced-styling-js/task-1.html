@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task 1 — Responsive Design</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="index.html"><span class="brand-mark"></span> ApexPlanet</a>
+      <nav aria-label="Tasks">
+        <a href="task-1.html" aria-current="page">Responsive</a>
+        <a href="task-2.html">Quiz</a>
+        <a href="task-3.html">API</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Task 1</span>
+      <h1>Responsive Design</h1>
+      <p class="lead">Resize the window: 1 column on mobile, 2 on tablet, and 3 on desktop. Headings and text also scale.</p>
+    </section>
+
+    <section class="layout-grid">
+      <article class="feature">
+        <span class="num">01</span>
+        <h2>Mobile first</h2>
+        <p>The base CSS is written for small screens first.</p>
+      </article>
+      <article class="feature">
+        <span class="num">02</span>
+        <h2>Fluid type</h2>
+        <p>Headings use clamp() so text size changes smoothly.</p>
+      </article>
+      <article class="feature">
+        <span class="num">03</span>
+        <h2>Media queries</h2>
+        <p>At 600px and 900px the grid adds more columns.</p>
+      </article>
+      <article class="feature">
+        <span class="num">04</span>
+        <h2>CSS Grid</h2>
+        <p>Cards sit in one flexible grid with equal gaps.</p>
+      </article>
+      <article class="feature">
+        <span class="num">05</span>
+        <h2>Works everywhere</h2>
+        <p>No horizontal scroll on phone, tablet, or desktop.</p>
+      </article>
+      <article class="feature">
+        <span class="num">06</span>
+        <h2>Simple and clean</h2>
+        <p>One shared stylesheet keeps the code short.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap">ApexPlanet · Advanced Styling and JavaScript</div></footer>
+</body>
+</html>
