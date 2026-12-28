@@ -19,3 +19,6 @@ Responsive media queries, an interactive 5-question quiz, and fetching data from
 
 - [Open project](./apexplanet-advanced-styling-js)
 - Files: [index.html](./apexplanet-advanced-styling-js/index.html) | [style.css](./apexplanet-advanced-styling-js/style.css) | [task-1.html](./apexplanet-advanced-styling-js/task-1.html) | [task-2.html](./apexplanet-advanced-styling-js/task-2.html) | [task-3.html](./apexplanet-advanced-styling-js/task-3.html)
+
+https://www.linkedin.com/feed/update/urn:li:ugcPost:7543146898103222272/
+
